@@ -1,0 +1,1185 @@
+<!-- =========================================================================
+  UN MUSEO VIRTUAL DE CIENCIAS — VERSIÓN LISTA PARA PEGAR EN BLOGGER (VISTA HTML)
+  Instrucciones:
+  1. En Blogger, abre o crea una PÁGINA o ENTRADA.
+  2. Cambia el editor a "Vista HTML" (arriba a la izquierda).
+  3. Copia todo el contenido de este archivo y pégalo ahí.
+  4. Revisa en "Vista previa" y haz clic en "Publicar".
+  Nota: Si tu plantilla de Blogger tiene un contenedor lateral muy estrecho,
+  se recomienda usar este código dentro de una Página con diseño ancho.
+========================================================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  /* Alcance encapsulado dentro de #mvc-blogger-root para no alterar el resto del blog */
+  #mvc-blogger-root {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0F172A;
+    background-color: #F8FAFC;
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    padding: 20px;
+    margin: 16px auto;
+    max-width: 1180px;
+    box-sizing: border-box;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  #mvc-blogger-root *,
+  #mvc-blogger-root *::before,
+  #mvc-blogger-root *::after {
+    box-sizing: border-box;
+  }
+
+  #mvc-blogger-root h1,
+  #mvc-blogger-root h2,
+  #mvc-blogger-root h3,
+  #mvc-blogger-root h4 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    color: #0F172A;
+    margin-top: 0;
+  }
+
+  #mvc-blogger-root button,
+  #mvc-blogger-root input,
+  #mvc-blogger-root select,
+  #mvc-blogger-root textarea {
+    font-family: inherit;
+  }
+
+  @keyframes mvcFloatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes mvcSpinOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes mvcPulseSoft {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+  }
+  @keyframes mvcFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #mvc-blogger-root .mvc-float { animation: mvcFloatSlow 4s ease-in-out infinite; }
+  #mvc-blogger-root .mvc-orbit { transform-origin: center; animation: mvcSpinOrbit 14s linear infinite; }
+  #mvc-blogger-root .mvc-pulse { animation: mvcPulseSoft 3s ease-in-out infinite; }
+  #mvc-blogger-root .mvc-fade-up { animation: mvcFadeUp 0.35s ease forwards; }
+
+  /* Encabezado interno y navegación de 4 salas */
+  #mvc-blogger-root .mvc-header {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    margin-bottom: 22px;
+  }
+
+  #mvc-blogger-root .mvc-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+
+  #mvc-blogger-root .mvc-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  #mvc-blogger-root .mvc-brand-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #0F172A;
+    color: #FBBF24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  #mvc-blogger-root .mvc-brand-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  #mvc-blogger-root .mvc-brand-sub {
+    font-size: 12px;
+    color: #64748B;
+    display: block;
+  }
+
+  #mvc-blogger-root .mvc-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #mvc-blogger-root .mvc-progress-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  #mvc-blogger-root .mvc-progress-track {
+    width: 96px;
+    height: 7px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  #mvc-blogger-root .mvc-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4F46E5, #059669);
+    transition: width 0.4s ease;
+  }
+
+  #mvc-blogger-root .mvc-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 14px;
+  }
+
+  #mvc-blogger-root .mvc-tab-btn {
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+  }
+
+  #mvc-blogger-root .mvc-tab-btn:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+  }
+
+  #mvc-blogger-root .mvc-tab-btn.is-active {
+    background: #0F172A;
+    color: #FFFFFF;
+    border-color: #0F172A;
+  }
+
+  /* Layout principal de 2 columnas */
+  #mvc-blogger-root .mvc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    #mvc-blogger-root .mvc-layout {
+      grid-template-columns: 1fr;
+    }
+    #mvc-blogger-root {
+      padding: 14px;
+      border-radius: 14px;
+    }
+  }
+
+  #mvc-blogger-root .mvc-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    margin-bottom: 20px;
+  }
+
+  #mvc-blogger-root .mvc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  #mvc-blogger-root .mvc-pill-amber { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+  #mvc-blogger-root .mvc-pill-emerald { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+  #mvc-blogger-root .mvc-pill-indigo { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
+
+  #mvc-blogger-root .mvc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  #mvc-blogger-root .mvc-btn-dark { background: #0F172A; color: #FFFFFF; }
+  #mvc-blogger-root .mvc-btn-dark:hover { background: #4F46E5; }
+
+  #mvc-blogger-root .mvc-btn-emerald { background: #059669; color: #FFFFFF; }
+  #mvc-blogger-root .mvc-btn-emerald:hover { background: #047857; }
+
+  #mvc-blogger-root .mvc-btn-light { background: #F1F5F9; color: #334155; }
+  #mvc-blogger-root .mvc-btn-light:hover { background: #E2E8F0; color: #0F172A; }
+
+  #mvc-blogger-root .mvc-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 720px) {
+    #mvc-blogger-root .mvc-grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  #mvc-blogger-root .mvc-exhibit-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 680px) {
+    #mvc-blogger-root .mvc-exhibit-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  #mvc-blogger-root .mvc-exhibit-visual {
+    background: #F8FAFC;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #E2E8F0;
+  }
+
+  @media (max-width: 680px) {
+    #mvc-blogger-root .mvc-exhibit-visual {
+      border-right: none;
+      border-bottom: 1px solid #E2E8F0;
+    }
+  }
+
+  #mvc-blogger-root .mvc-hero-author {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #312E81 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+
+  #mvc-blogger-root .mvc-hero-author h3,
+  #mvc-blogger-root .mvc-hero-author h4 {
+    color: #FFFFFF;
+  }
+
+  #mvc-blogger-root .mvc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  #mvc-blogger-root .mvc-table th,
+  #mvc-blogger-root .mvc-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #E2E8F0;
+    text-align: left;
+  }
+
+  #mvc-blogger-root .mvc-table th {
+    background: #F1F5F9;
+    font-weight: 700;
+    color: #0F172A;
+  }
+
+  /* Modales encapsulados */
+  #mvc-blogger-root .mvc-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+  }
+
+  #mvc-blogger-root .mvc-modal-backdrop.is-open {
+    display: flex;
+  }
+
+  #mvc-blogger-root .mvc-modal-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 22px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  }
+
+  #mvc-blogger-root .mvc-field {
+    margin-bottom: 14px;
+  }
+
+  #mvc-blogger-root .mvc-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #334155;
+  }
+
+  #mvc-blogger-root .mvc-field input,
+  #mvc-blogger-root .mvc-field select,
+  #mvc-blogger-root .mvc-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #0F172A;
+    background: #FFFFFF;
+  }
+
+  #mvc-blogger-root .mvc-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 10000;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: none;
+  }
+</style>
+
+<div id="mvc-blogger-root">
+  <!-- Notificación interna -->
+  <div id="mvc-toast" class="mvc-toast"></div>
+
+  <!-- Encabezado y navegación por las 4 salas -->
+  <header class="mvc-header">
+    <div class="mvc-header-top">
+      <button type="button" class="mvc-brand" data-mvc-nav="lobby">
+        <span class="mvc-brand-badge"><i class="fa-solid fa-landmark"></i></span>
+        <span>
+          <h2 class="mvc-brand-title">Un museo virtual de ciencias</h2>
+          <span class="mvc-brand-sub">Blog Educativo &bull; 4 Salas Interactivas y Fuentes Verificadas</span>
+        </span>
+      </button>
+
+      <div class="mvc-header-actions">
+        <div class="mvc-progress-box">
+          <span id="mvc-progress-label" style="font-weight:700;color:#047857;">Salas exploradas: 1/4</span>
+          <div class="mvc-progress-track">
+            <div id="mvc-progress-bar" class="mvc-progress-fill" style="width:25%;"></div>
+          </div>
+        </div>
+        <button type="button" id="mvc-audio-btn" class="mvc-btn mvc-btn-dark">
+          <i id="mvc-audio-icon" class="fa-solid fa-volume-high" style="color:#FBBF24;"></i>
+          <span id="mvc-audio-text">Audio-Guía de Sala</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mvc-nav" aria-label="Salas del museo virtual">
+      <button type="button" class="mvc-tab-btn is-active" data-mvc-nav="lobby">
+        <i class="fa-solid fa-door-open" style="color:#D97706;"></i> 1. Ingreso o Lobby
+      </button>
+      <button type="button" class="mvc-tab-btn" data-mvc-nav="biotecnologias">
+        <i class="fa-solid fa-dna" style="color:#059669;"></i> 2. Biotecnologías
+      </button>
+      <button type="button" class="mvc-tab-btn" data-mvc-nav="tecnofisica">
+        <i class="fa-solid fa-atom" style="color:#4F46E5;"></i> 3. Investigación Tecnofísica
+      </button>
+      <button type="button" class="mvc-tab-btn" data-mvc-nav="tecnoquimica">
+        <i class="fa-solid fa-flask-vial" style="color:#D97706;"></i> 4. Tecnoquímica
+      </button>
+    </nav>
+  </header>
+
+  <!-- Cuerpo principal: Sala activa + Barra lateral con perfil del autor -->
+  <div class="mvc-layout">
+    <main id="mvc-room-main"></main>
+
+    <aside id="mvc-sidebar-col">
+      <section id="mvc-author-sidebar" class="mvc-card"></section>
+
+      <section class="mvc-card">
+        <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;margin-bottom:10px;">
+          <i class="fa-solid fa-map-location-dot" style="color:#4F46E5;"></i> Recorrido por Salas
+        </h3>
+        <div id="mvc-room-index"></div>
+      </section>
+
+      <section class="mvc-hero-author" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#FBBF24;">Portafolio del Autor</span>
+          <span id="mvc-prod-counter" style="font-size:11px;background:rgba(255,255,255,0.14);padding:2px 8px;border-radius:999px;">4 productos</span>
+        </div>
+        <h3 style="font-size:17px;margin-bottom:6px;">Productos y Evidencias</h3>
+        <p style="font-size:12px;color:#CBD5E1;margin:0;">
+          Consulta escritos, infografías, presentaciones o esquemas con su fuente verificada en cualquiera de las 4 salas.
+        </p>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Modal 1: Ficha Museográfica y Fuente APA -->
+  <div id="mvc-exhibit-modal" class="mvc-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="mvc-modal-box mvc-fade-up">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:12px;margin-bottom:16px;">
+        <div>
+          <span id="mvc-mod-room" class="mvc-pill mvc-pill-indigo">Sala</span>
+          <span id="mvc-mod-code" style="font-size:11px;font-family:monospace;color:#64748B;margin-left:6px;">COD</span>
+        </div>
+        <button type="button" id="mvc-close-exhibit" class="mvc-btn mvc-btn-light"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:14px;margin-bottom:16px;">
+        <div id="mvc-mod-svg" style="width:140px;height:105px;flex-shrink:0;"></div>
+        <div style="flex:1;min-width:200px;">
+          <h3 id="mvc-mod-title" style="font-size:20px;margin-bottom:4px;">Título</h3>
+          <p id="mvc-mod-sub" style="font-size:13px;color:#4F46E5;font-weight:600;margin:0 0 10px 0;">Subtítulo</p>
+          <button type="button" id="mvc-mod-speak" class="mvc-btn mvc-btn-emerald">
+            <i class="fa-solid fa-headphones"></i> Escuchar Ficha
+          </button>
+        </div>
+      </div>
+
+      <h4 style="font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:#64748B;margin-bottom:6px;">Explicación Curatorial</h4>
+      <p id="mvc-mod-desc" style="font-size:14px;color:#334155;margin:0 0 14px 0;"></p>
+
+      <div style="background:#FFFBEB;border-left:4px solid #D97706;border-radius:0 12px 12px 0;padding:12px;margin-bottom:14px;">
+        <strong style="font-size:11px;text-transform:uppercase;color:#92400E;display:block;margin-bottom:3px;">Dato Curatorial</strong>
+        <p id="mvc-mod-fact" style="font-size:13px;color:#451A03;margin:0;"></p>
+      </div>
+
+      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px;">
+        <strong style="font-size:11px;text-transform:uppercase;color:#047857;display:block;margin-bottom:3px;">
+          <i class="fa-solid fa-quote-left"></i> Fuente de Información Verificada (APA)
+        </strong>
+        <p id="mvc-mod-apa" style="font-size:12px;color:#334155;margin:0;"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById('mvc-blogger-root');
+  if (!root) return;
+
+  const DEFAULT_AUTHOR = {
+    name: 'Francisco Daniel Hernandez Casañas',
+    institution: 'Docente',
+    specialty: 'Biotecnología, Tecnofísica, Tecnoquímica y Divulgación',
+    bio: 'Creador de este blog-museo dedicado a presentar conceptos científicos mediante explicaciones claras, ilustraciones vectoriales y fuentes verificadas.',
+    avatarKey: 'biotech'
+  };
+
+  const DEFAULT_PRODUCTS = [
+    {
+      id: 'b-prod-1',
+      room: 'lobby',
+      type: 'Escrito Divulgativo',
+      title: 'Creación digital: el blog como espacio museográfico abierto',
+      summary: 'Reflexión sobre cómo organizar una exposición científica en salas temáticas conectadas con entradas y evidencias de aprendizaje.',
+      source: 'UNESCO (2023). Recomendación sobre los Recursos Educativos Abiertos (REA).',
+      date: 'Sala 1 · Lobby'
+    },
+    {
+      id: 'b-prod-2',
+      room: 'biotecnologias',
+      type: 'Infografía Técnica',
+      title: 'Edición genómica CRISPR-Cas9: mecanismos y aplicaciones',
+      summary: 'Síntesis del reconocimiento dirigido por ARN guía y su impacto en investigación biomédica y mejoramiento de cultivos.',
+      source: 'National Human Genome Research Institute [NHGRI]. (2024). CRISPR Fact Sheet.',
+      date: 'Sala 2 · Biotecnologías'
+    },
+    {
+      id: 'b-prod-3',
+      room: 'tecnofisica',
+      type: 'Presentación Académica',
+      title: 'Espectroscopia y medición óptica en la investigación moderna',
+      summary: 'Relación entre la dispersión de la luz y el análisis de materiales y cuerpos celestes.',
+      source: 'European Space Agency [ESA]. (2023). Spectroscopy in Space Science.',
+      date: 'Sala 3 · Tecnofísica'
+    },
+    {
+      id: 'b-prod-4',
+      room: 'tecnoquimica',
+      type: 'Esquema Experimental',
+      title: 'Química verde y materiales sostenibles: grafeno, LFP y PLA',
+      summary: 'Comparativa de principios químicos, eficiencia energética y biodegradabilidad en aplicaciones tecnológicas.',
+      source: 'American Chemical Society [ACS]. (2024). Twelve Principles of Green Chemistry.',
+      date: 'Sala 4 · Tecnoquímica'
+    }
+  ];
+
+  const AVATARS = {
+    biotech: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" rx="16" fill="#ECFDF5"/><circle cx="40" cy="30" r="13" fill="#059669"/><path d="M18 68 C18 52, 62 52, 62 68" fill="#0F172A"/><circle cx="60" cy="20" r="7" fill="#34D399"/><path d="M57 20 L63 20 M60 17 L60 23" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>`,
+    physics: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" rx="16" fill="#EEF2FF"/><circle cx="40" cy="30" r="13" fill="#4F46E5"/><path d="M18 68 C18 52, 62 52, 62 68" fill="#0F172A"/><ellipse cx="60" cy="20" rx="9" ry="4" transform="rotate(-25 60 20)" fill="none" stroke="#6366F1" stroke-width="2"/><circle cx="60" cy="20" r="2.2" fill="#F59E0B"/></svg>`,
+    chem: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" rx="16" fill="#FFFBEB"/><circle cx="40" cy="30" r="13" fill="#D97706"/><path d="M18 68 C18 52, 62 52, 62 68" fill="#0F172A"/><polygon points="56,25 64,25 61,19 61,15 59,15 59,19" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></svg>`,
+    curator: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" rx="16" fill="#F1F5F9"/><circle cx="40" cy="30" r="13" fill="#0F172A"/><path d="M18 68 C18 52, 62 52, 62 68" fill="#334155"/><circle cx="60" cy="20" r="6.5" fill="#F59E0B"/></svg>`
+  };
+
+  const ROOMS = {
+    lobby: {
+      id: 'lobby',
+      number: 'Sala 01',
+      title: 'Ingreso o Lobby',
+      subtitle: 'Recepción del blog-museo, perfil del autor y mapa de las 4 salas',
+      pillClass: 'mvc-pill-amber',
+      intro: 'Bienvenido a Un museo virtual de ciencias. Este espacio integra la estructura de un blog educativo con salas interactivas donde cada exhibición cuenta con explicación científica, audio-guía y fuente verificada.',
+      audio: 'Bienvenido a Un museo virtual de ciencias, en la sala 1, Ingreso o Lobby. Aquí puedes conocer el perfil del autor y recorrer las salas de Biotecnologías, Investigación Tecnofísica y Tecnoquímica.'
+    },
+    biotecnologias: {
+      id: 'biotecnologias',
+      number: 'Sala 02',
+      title: 'Biotecnologías',
+      subtitle: 'Ingeniería genética, microorganismos funcionales y sistemas agrícolas sostenibles',
+      pillClass: 'mvc-pill-emerald',
+      intro: 'En esta sala se analizan tecnologías biológicas aplicadas a la salud, la recuperación ambiental y la producción eficiente de alimentos mediante el control de procesos celulares y metabólicos.',
+      audio: 'Sala 2: Biotecnologías. Conoce la edición genómica CRISPR, la biorremediación microbiana y la hidroponía de precisión.',
+      exhibits: [
+        {
+          id: 'crispr',
+          code: 'BIO-01',
+          roomName: 'Sala 02 · Biotecnologías',
+          title: 'Edición Genómica Dirigida (CRISPR-Cas9)',
+          subtitle: 'Modificación precisa de secuencias de ADN',
+          summary: 'Utiliza un ARN guía para dirigir la endonucleasa Cas9 hacia un locus específico del genoma, facilitando estudios funcionales y desarrollos biomédicos.',
+          fact: 'CRISPR surgió como un mecanismo de defensa inmunitaria adaptativa en bacterias y arqueas.',
+          apa: 'National Human Genome Research Institute. (2024). Genome editing and CRISPR-Cas9. U.S. Department of Health and Human Services.',
+          svg: `<svg viewBox="0 0 200 130" width="100%" height="100%"><g class="mvc-float"><path d="M40 22 C80 22, 120 108, 160 108" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round"/><path d="M160 22 C120 22, 80 108, 40 108" fill="none" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/><line x1="62" y1="42" x2="138" y2="42" stroke="#34D399" stroke-width="2.5"/><line x1="88" y1="65" x2="112" y2="65" stroke="#F59E0B" stroke-width="3"/><line x1="62" y1="88" x2="138" y2="88" stroke="#34D399" stroke-width="2.5"/></g></svg>`
+        },
+        {
+          id: 'biorremediacion',
+          code: 'BIO-02',
+          roomName: 'Sala 02 · Biotecnologías',
+          title: 'Biorremediación Microbiana',
+          subtitle: 'Degradación y transformación de contaminantes',
+          summary: 'Emplea microorganismos capaces de metabolizar o inmovilizar compuestos contaminantes en suelos y aguas residuales.',
+          fact: 'Las biopelículas favorecen la estabilidad de las comunidades microbianas en ambientes cambiantes.',
+          apa: 'United States Environmental Protection Agency. (2023). A citizen’s guide to bioremediation (EPA 542-F-23-001).',
+          svg: `<svg viewBox="0 0 200 130" width="100%" height="100%"><g class="mvc-pulse"><circle cx="72" cy="64" r="25" fill="#D1FAE5" stroke="#059669" stroke-width="2.5"/><circle cx="72" cy="64" r="8" fill="#059669"/><circle cx="128" cy="70" r="19" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/><circle cx="128" cy="70" r="6.5" fill="#0284C7"/></g></svg>`
+        },
+        {
+          id: 'hidroponia',
+          code: 'BIO-03',
+          roomName: 'Sala 02 · Biotecnologías',
+          title: 'Hidroponía y Cultivo Controlado',
+          subtitle: 'Soluciones nutritivas y eficiencia hídrica',
+          summary: 'Cultivo de plantas mediante soluciones minerales disueltas en agua, permitiendo monitorear nutrientes, oxigenación y pH.',
+          fact: 'Los sistemas recirculantes reducen notablemente el consumo de agua frente a métodos convencionales.',
+          apa: 'Food and Agriculture Organization of the United Nations. (2022). Protected agriculture in warm climates. FAO.',
+          svg: `<svg viewBox="0 0 200 130" width="100%" height="100%"><rect x="46" y="74" width="108" height="34" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/><g class="mvc-float"><path d="M100 74 L100 34" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="84" cy="46" rx="13" ry="6.5" transform="rotate(-20 84 46)" fill="#10B981"/><ellipse cx="116" cy="42" rx="13" ry="6.5" transform="rotate(20 116 42)" fill="#34D399"/></g></svg>`
+        }
+      ]
+    },
+    tecnofisica: {
+      id: 'tecnofisica',
+      number: 'Sala 03',
+      title: 'Investigación Tecnofísica',
+      subtitle: 'Óptica, detección de precisión y dinámica de fluidos',
+      pillClass: 'mvc-pill-indigo',
+      intro: 'Esta sala conecta los principios físicos fundamentales con la instrumentación científica, el análisis espectral y la simulación de fenómenos ondulatorios y mecánicos.',
+      audio: 'Sala 3: Investigación Tecnofísica. Explora la espectroscopia, los sensores magnéticos y la dinámica de fluidos, además del simulador óptico.',
+      exhibits: [
+        {
+          id: 'espectroscopia',
+          code: 'FIS-01',
+          roomName: 'Sala 03 · Investigación Tecnofísica',
+          title: 'Espectroscopia y Dispersión Óptica',
+          subtitle: 'Lectura de la materia a través de la luz',
+          summary: 'La separación de la luz en longitudes de onda revela la composición química, temperatura y propiedades físicas de fuentes luminosas y materiales.',
+          fact: 'Las líneas de absorción y emisión actúan como firmas espectrales características de cada elemento.',
+          apa: 'European Space Agency. (2023). Spectroscopy and light dispersion in space science. ESA Education.',
+          svg: `<svg viewBox="0 0 200 130" width="100%" height="100%"><line x1="18" y1="84" x2="78" y2="66" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/><polygon points="100,24 66,104 134,104" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/><line x1="118" y1="58" x2="182" y2="40" stroke="#EF4444" stroke-width="2.5"/><line x1="122" y1="68" x2="182" y2="62" stroke="#10B981" stroke-width="2.5"/><line x1="126" y1="78" x2="182" y2="88" stroke="#4F46E5" stroke-width="2.5"/></svg>`
+        },
+        {
+          id: 'sensores',
+          code: 'FIS-02',
+          roomName: 'Sala 03 · Investigación Tecnofísica',
+          title: 'Sensores Magnéticos e Interferometría',
+          subtitle: 'Detección de alta sensibilidad',
+          summary: 'Aprovecha fenómenos ondulatorios y magnéticos para medir variaciones mínimas de campo, distancia o fase.',
+          fact: 'La interferometría permite detectar desplazamientos de escalas submicrométricas y nanométricas.',
+          apa: 'National Institute of Standards and Technology. (2023). Precision measurement and quantum sensors. NIST.',
+          svg: `<svg viewBox="0 0 200 130" width="100%" height="100%"><g class="mvc-orbit"><ellipse cx="100" cy="65" rx="50" ry="18" fill="none" stroke="#4F46E5" stroke-width="2"/><ellipse cx="100" cy="65" rx="50" ry="18" transform="rotate(60 100 65)" fill="none" stroke="#6366F1" stroke-width="2"/><ellipse cx="100" cy="65" rx="50" ry="18" transform="rotate(120 100 65)" fill="none" stroke="#818CF8" stroke-width="2"/></g><circle cx="100" cy="65" r="8" fill="#0F172A"/></svg>`
+        },
+        {
+          id: 'fluidos',
+          code: 'FIS-03',
+          roomName: 'Sala 03 · Investigación Tecnofísica',
+          title: 'Dinámica de Fluidos y Flujo Laminar',
+          subtitle: 'Comportamiento de flujos y perfiles',
+          summary: 'Estudia cómo líquidos y gases interactúan con superficies y contornos para mejorar la eficiencia aerodinámica e hidráulica.',
+          fact: 'El número de Reynolds permite caracterizar transiciones entre regímenes laminares y turbulentos.',
+          apa: 'National Aeronautics and Space Administration. (2022). Beginner’s guide to aerodynamics: Fluid dynamics. NASA.',
+          svg: `<svg viewBox="0 0 200 130" width="100%" height="100%"><path d="M24 42 C70 42, 90 34, 174 34" fill="none" stroke="#4F46E5" stroke-width="2.5"/><path d="M24 65 C70 65, 95 65, 174 65" fill="none" stroke="#0284C7" stroke-width="2.5"/><path d="M24 88 C70 88, 90 96, 174 96" fill="none" stroke="#4F46E5" stroke-width="2.5"/><ellipse cx="104" cy="65" rx="20" ry="8" transform="rotate(-8 104 65)" fill="#C7D2FE" stroke="#3730A3" stroke-width="2"/></svg>`
+        }
+      ]
+    },
+    tecnoquimica: {
+      id: 'tecnoquimica',
+      number: 'Sala 04',
+      title: 'Tecnoquímica',
+      subtitle: 'Nanomateriales, electroquímica y química sostenible',
+      pillClass: 'mvc-pill-amber',
+      intro: 'Esta sala presenta el diseño de materiales avanzados, celdas electroquímicas para almacenamiento energético y biopolímeros alineados con los principios de la química verde.',
+      audio: 'Sala 4: Tecnoquímica. Descubre el grafeno, las baterías de ion-litio y los biopolímeros como el PLA.',
+      exhibits: [
+        {
+          id: 'grafeno',
+          code: 'QUI-01',
+          roomName: 'Sala 04 · Tecnoquímica',
+          title: 'Grafeno y Redes Bidimensionales',
+          subtitle: 'Estructura hexagonal de carbono sp²',
+          summary: 'Lámina bidimensional de átomos de carbono con notable conductividad eléctrica, resistencia mecánica y elevada relación superficie-volumen.',
+          fact: 'Los enlaces covalentes sp² confieren gran rigidez estructural a su red hexagonal.',
+          apa: 'Royal Society of Chemistry. (2023). Graphene: Structure, properties and applications. RSC Education.',
+          svg: `<svg viewBox="0 0 200 130" width="100%" height="100%"><g class="mvc-float" stroke="#D97706" stroke-width="2.2" fill="#FEF3C7"><polygon points="82,38 100,28 118,38 118,58 100,68 82,58"/><polygon points="118,38 136,28 154,38 154,58 136,68 118,58"/><polygon points="64,68 82,58 100,68 100,88 82,98 64,88"/><polygon points="100,68 118,58 136,68 136,88 118,98 100,88"/></g></svg>`
+        },
+        {
+          id: 'baterias',
+          code: 'QUI-02',
+          roomName: 'Sala 04 · Tecnoquímica',
+          title: 'Electroquímica en Celdas de Ion-Litio',
+          subtitle: 'Almacenamiento reversible de energía',
+          summary: 'Transforma energía química en eléctrica mediante procesos redox reversibles y transporte iónico entre electrodos.',
+          fact: 'Las químicas de fosfato de hierro y litio destacan por su estabilidad térmica.',
+          apa: 'U.S. Department of Energy. (2024). How lithium-ion batteries work. Office of Energy Efficiency & Renewable Energy.',
+          svg: `<svg viewBox="0 0 200 130" width="100%" height="100%"><rect x="42" y="34" width="116" height="62" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/><rect x="158" y="54" width="10" height="22" rx="3" fill="#D97706"/><rect x="54" y="45" width="22" height="40" rx="4" fill="#FDE68A"/><rect x="124" y="45" width="22" height="40" rx="4" fill="#A7F3D0"/></svg>`
+        },
+        {
+          id: 'biopolimeros',
+          code: 'QUI-03',
+          roomName: 'Sala 04 · Tecnoquímica',
+          title: 'Química Verde y Biopolímeros (PLA)',
+          subtitle: 'Materias primas renovables y menor impacto',
+          summary: 'El ácido poliláctico (PLA) se sintetiza a partir de recursos vegetales como almidón o azúcares fermentados, promoviendo alternativas más sostenibles.',
+          fact: 'La química verde busca reducir residuos y peligrosidad desde el diseño molecular.',
+          apa: 'American Chemical Society. (2024). Twelve principles of green chemistry. ACS Green Chemistry Institute.',
+          svg: `<svg viewBox="0 0 200 130" width="100%" height="100%"><polygon points="86,24 114,24 106,52 138,98 62,98 94,52" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" stroke-linejoin="round"/><path d="M72 85 L128 85 L134 95 L66 95 Z" fill="#10B981" fill-opacity="0.55"/></svg>`
+        }
+      ]
+    }
+  };
+
+  function safeRead(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  const state = {
+    room: 'lobby',
+    visited: new Set(['lobby']),
+    speaking: false,
+    currentExhibit: null,
+    angle: 45,
+    author: DEFAULT_AUTHOR,
+    products: DEFAULT_PRODUCTS
+  };
+
+  function showToast(message) {
+    const toast = root.querySelector('#mvc-toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.style.display = 'block';
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      toast.style.display = 'none';
+    }, 3000);
+  }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    state.speaking = false;
+    syncAudioBtn();
+  }
+
+  function speakText(text) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Tu navegador no admite síntesis de voz.');
+      return;
+    }
+    stopSpeech();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'es-ES';
+    utter.onstart = () => { state.speaking = true; syncAudioBtn(); };
+    utter.onend = () => { state.speaking = false; syncAudioBtn(); };
+    utter.onerror = () => { state.speaking = false; syncAudioBtn(); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function syncAudioBtn() {
+    const label = root.querySelector('#mvc-audio-text');
+    const icon = root.querySelector('#mvc-audio-icon');
+    if (label) label.textContent = state.speaking ? 'Detener Audio' : 'Audio-Guía de Sala';
+    if (icon) icon.className = state.speaking ? 'fa-solid fa-stop' : 'fa-solid fa-volume-high';
+  }
+
+  function renderProductsBlock(roomId) {
+    const items = state.products.filter(p => p.room === roomId);
+    return `
+      <section class="mvc-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #F1F5F9;padding-bottom:12px;margin-bottom:14px;">
+          <div>
+      <div style="background:#FFFBEB;border-left:4px solid #D97706;border-radius:0 12px 12px 0;padding:12px;margin-bottom:14px;">
+        <strong style="font-size:11px;text-transform:uppercase;color:#92400E;display:block;margin-bottom:3px;">Dato Destacado</strong>
+        <p id="mvc-mod-fact" style="font-size:13px;color:#451A03;margin:0;"></p>
+      </div>
+        </div>
+        ${items.length === 0 ? `
+          <p style="font-size:13px;color:#64748B;font-style:italic;margin:0;">Aún no hay productos registrados en esta sala.</p>
+        ` : items.map(p => `
+          <article style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:14px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="mvc-pill mvc-pill-indigo">${p.type}</span>
+              <span style="font-size:11px;color:#64748B;">${p.date || ''}</span>
+            </div>
+            <h4 style="font-size:16px;margin-bottom:5px;">${p.title}</h4>
+            <p style="font-size:13px;color:#334155;margin:0 0 8px 0;">${p.summary}</p>
+            <div style="font-size:11px;color:#475569;border-top:1px solid #E2E8F0;padding-top:6px;">
+              <strong style="color:#047857;">Fuente verificada:</strong> ${p.source}
+            </div>
+          </article>
+        `).join('')}
+      </section>
+    `;
+  }
+
+  function renderLobby() {
+    const a = state.author;
+    const avatarHtml = AVATARS[a.avatarKey] || AVATARS.biotech;
+    return `
+      <div class="mvc-fade-up">
+        <section class="mvc-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span class="mvc-pill mvc-pill-amber">Sala 01 &bull; Ingreso o Lobby</span>
+            <button type="button" class="mvc-btn mvc-btn-light" data-mvc-speak-room="lobby">
+              <i class="fa-solid fa-volume-high" style="color:#4F46E5;"></i> Escuchar Bienvenida
+            </button>
+          </div>
+          <h2 style="font-size:28px;margin-bottom:8px;">Bienvenido a <span style="color:#4F46E5;">Un museo virtual de ciencias</span></h2>
+          <p style="font-size:14px;color:#475569;margin:0 0 16px 0;">${ROOMS.lobby.intro}</p>
+
+          <div class="mvc-grid-3">
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px;">
+              <strong style="font-size:12px;color:#4F46E5;display:block;margin-bottom:4px;">1. 4 Salas Temáticas</strong>
+              <span style="font-size:12px;color:#475569;">Ingreso o Lobby, Biotecnologías, Investigación Tecnofísica y Tecnoquímica.</span>
+            </div>
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px;">
+              <strong style="font-size:12px;color:#059669;display:block;margin-bottom:4px;">2. Fichas y Fuentes APA</strong>
+              <span style="font-size:12px;color:#475569;">Explicaciones curatoriales, datos destacados y referencias verificables.</span>
+            </div>
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px;">
+              <strong style="font-size:12px;color:#D97706;display:block;margin-bottom:4px;">3. Perfil y Evidencias</strong>
+              <span style="font-size:12px;color:#475569;">Personaliza tu perfil y agrega escritos, infografías o esquemas.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="mvc-hero-author">
+          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+            <div style="width:76px;height:76px;border-radius:16px;overflow:hidden;border:2px solid #FBBF24;flex-shrink:0;">${avatarHtml}</div>
+            <div style="flex:1;min-width:220px;">
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#FBBF24;display:block;margin-bottom:2px;">Perfil del Autor</span>
+              <h3 style="font-size:21px;margin:0 0 2px 0;">${a.name}</h3>
+              <p style="font-size:12px;color:#6EE7B7;font-weight:600;margin:0 0 8px 0;">${a.institution} &bull; ${a.specialty}</p>
+              <p style="font-size:13px;color:#E2E8F0;margin:0;">${a.bio}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mvc-card">
+          <h3 style="font-size:18px;margin-bottom:12px;">Acceso Directo a las Galerías</h3>
+          <div class="mvc-grid-3">
+            <div style="border:1px solid #E2E8F0;border-radius:16px;padding:14px;">
+              <span class="mvc-pill mvc-pill-emerald" style="margin-bottom:8px;">Sala 02</span>
+              <h4 style="font-size:16px;margin-bottom:4px;">Biotecnologías</h4>
+              <p style="font-size:12px;color:#475569;margin:0 0 10px 0;">CRISPR-Cas9, biorremediación microbiana e hidroponía.</p>
+              <button type="button" class="mvc-btn mvc-btn-emerald" data-mvc-nav="biotecnologias">Entrar <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div style="border:1px solid #E2E8F0;border-radius:16px;padding:14px;">
+              <span class="mvc-pill mvc-pill-indigo" style="margin-bottom:8px;">Sala 03</span>
+              <h4 style="font-size:16px;margin-bottom:4px;">Investigación Tecnofísica</h4>
+              <p style="font-size:12px;color:#475569;margin:0 0 10px 0;">Espectroscopia, sensores magnéticos y simulador óptico.</p>
+              <button type="button" class="mvc-btn mvc-btn-dark" data-mvc-nav="tecnofisica">Entrar <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div style="border:1px solid #E2E8F0;border-radius:16px;padding:14px;">
+              <span class="mvc-pill mvc-pill-amber" style="margin-bottom:8px;">Sala 04</span>
+              <h4 style="font-size:16px;margin-bottom:4px;">Tecnoquímica</h4>
+              <p style="font-size:12px;color:#475569;margin:0 0 10px 0;">Grafeno, baterías de ion-litio y biopolímeros PLA.</p>
+              <button type="button" class="mvc-btn mvc-btn-dark" data-mvc-nav="tecnoquimica">Entrar <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </section>
+
+        ${renderProductsBlock('lobby')}
+      </div>
+    `;
+  }
+
+  function renderRoom(roomId) {
+    const room = ROOMS[roomId];
+    const order = ['lobby', 'biotecnologias', 'tecnofisica', 'tecnoquimica'];
+    const idx = order.indexOf(roomId);
+    const prevId = order[idx - 1];
+    const nextId = idx < order.length - 1 ? order[idx + 1] : 'lobby';
+
+    return `
+      <div class="mvc-fade-up">
+        <section class="mvc-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="mvc-pill ${room.pillClass}">${room.number} &bull; Sala Temática</span>
+            <button type="button" class="mvc-btn mvc-btn-light" data-mvc-speak-room="${room.id}">
+              <i class="fa-solid fa-volume-high" style="color:#4F46E5;"></i> Escuchar Explicación
+            </button>
+          </div>
+          <h2 style="font-size:26px;margin-bottom:4px;">${room.title}</h2>
+          <p style="font-size:13px;font-weight:600;color:#4F46E5;margin:0 0 12px 0;">${room.subtitle}</p>
+          <div style="background:#F8FAFC;border-left:4px solid #0F172A;border-radius:0 12px 12px 0;padding:12px;font-size:13px;color:#334155;">
+            <strong style="display:block;font-size:11px;text-transform:uppercase;color:#0F172A;margin-bottom:3px;">Explicación de Sala</strong>
+            ${room.intro}
+          </div>
+        </section>
+
+        ${room.exhibits.map(ex => `
+          <article class="mvc-exhibit-card">
+            <div class="mvc-exhibit-visual">
+              <div style="width:100%;max-width:200px;height:125px;">${ex.svg}</div>
+              <span style="font-size:11px;font-family:monospace;color:#64748B;margin-top:6px;">Pieza ${ex.code}</span>
+            </div>
+            <div style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#059669;">${ex.roomName}</span>
+                <h3 style="font-size:19px;margin:3px 0 4px 0;">${ex.title}</h3>
+                <p style="font-size:12px;font-weight:600;color:#64748B;margin:0 0 8px 0;">${ex.subtitle}</p>
+                <p style="font-size:13px;color:#334155;margin:0;">${ex.summary}</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #F1F5F9;padding-top:10px;">
+                <button type="button" class="mvc-btn mvc-btn-dark" data-mvc-open-exhibit="${room.id}|${ex.id}">
+                  <i class="fa-solid fa-file-contract" style="color:#FBBF24;"></i> Ficha y Fuente APA
+                </button>
+                <button type="button" class="mvc-btn mvc-btn-light" data-mvc-speak-text="${ex.title}. ${ex.summary}">
+                  <i class="fa-solid fa-volume-low" style="color:#4F46E5;"></i> Escuchar
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('')}
+
+        ${roomId === 'tecnofisica' ? `
+          <section class="mvc-card" style="border-color:#C7D2FE;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div>
+                <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#4F46E5;">Recurso Interactivo</span>
+                <h3 style="font-size:18px;margin:2px 0 0 0;">Simulador de Dispersión Óptica</h3>
+              </div>
+              <span id="mvc-angle-badge" class="mvc-pill mvc-pill-indigo">Ángulo: ${state.angle}°</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:center;">
+              <div style="background:#0F172A;border-radius:14px;padding:10px;">
+                <svg viewBox="0 0 260 150" width="100%" height="135">
+                  <line id="mvc-ray-in" x1="12" y1="96" x2="106" y2="75" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                  <g id="mvc-rays-out"></g>
+                  <polygon points="130,24 84,122 176,122" fill="#38BDF8" fill-opacity="0.22" stroke="#7DD3FC" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <label for="mvc-angle-slider" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Ángulo de incidencia:</label>
+                <input id="mvc-angle-slider" type="range" min="20" max="70" value="${state.angle}" style="width:100%;accent-color:#4F46E5;cursor:pointer;">
+                <p id="mvc-angle-note" style="font-size:12px;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:10px;margin:10px 0 0 0;"></p>
+              </div>
+            </div>
+          </section>
+        ` : ''}
+
+        ${roomId === 'tecnoquimica' ? `
+          <section class="mvc-card" style="border-color:#FDE68A;">
+            <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#92400E;">Tabla Comparativa</span>
+            <h3 style="font-size:18px;margin:2px 0 12px 0;">Materiales y Procesos en Tecnoquímica</h3>
+            <div style="overflow-x:auto;">
+              <table class="mvc-table">
+                <thead>
+                  <tr>
+                    <th>Material / Sistema</th>
+                    <th>Base Química</th>
+                    <th>Aporte Sostenible</th>
+                    <th>Aplicación</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Grafeno</strong></td>
+                    <td>Red hexagonal de carbono sp²</td>
+                    <td>Alta conductividad y durabilidad</td>
+                    <td>Sensores y electrónica</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Baterías LFP</strong></td>
+                    <td>Reacciones redox reversibles</td>
+                    <td>Sin cobalto y estable</td>
+                    <td>Almacenamiento energético</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Polímero PLA</strong></td>
+                    <td>Ácido láctico de origen vegetal</td>
+                    <td>Biodegradable / compostable</td>
+                    <td>Empaques e impresión 3D</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ` : ''}
+
+        ${renderProductsBlock(roomId)}
+
+        <div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #E2E8F0;padding-top:14px;">
+          <button type="button" class="mvc-btn mvc-btn-light" data-mvc-nav="${prevId}">
+            <i class="fa-solid fa-arrow-left"></i> Sala Anterior
+          </button>
+          <button type="button" class="mvc-btn mvc-btn-dark" data-mvc-nav="${nextId}">
+            ${idx < order.length - 1 ? 'Siguiente: ' + ROOMS[nextId].title : 'Volver al Ingreso o Lobby'} <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function updatePrism(val) {
+    state.angle = Number(val);
+    const badge = root.querySelector('#mvc-angle-badge');
+    const rayIn = root.querySelector('#mvc-ray-in');
+    const raysOut = root.querySelector('#mvc-rays-out');
+    const note = root.querySelector('#mvc-angle-note');
+    if (!badge || !rayIn || !raysOut) return;
+
+    badge.textContent = `Ángulo: ${state.angle}°`;
+    const y1 = 136 - (state.angle * 1.05);
+    rayIn.setAttribute('y1', y1.toFixed(1));
+
+    const spread = (state.angle - 15) * 0.5;
+    const baseOut = 64 + (state.angle - 20) * 0.35;
+    const colors = ['#EF4444', '#F97316', '#EAB308', '#10B981', '#06B6D4', '#6366F1'];
+
+    raysOut.innerHTML = colors.map((c, i) => {
+      const yEnd = baseOut + (i * (spread / 4.2));
+      return `<line x1="152" y1="${(72 + i * 2).toFixed(1)}" x2="246" y2="${yEnd.toFixed(1)}" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/>`;
+    }).join('');
+
+    if (note) {
+      note.textContent = 'Cada longitud de onda se refracta de forma distinta al cambiar de medio, separando los colores del espectro visible.';
+    }
+  }
+
+  function renderSidebar() {
+    const a = state.author;
+    root.querySelector('#mvc-author-sidebar').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F1F5F9;padding-bottom:10px;margin-bottom:12px;">
+        <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#4F46E5;">Perfil del Autor</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+        <div style="width:56px;height:56px;border-radius:14px;overflow:hidden;flex-shrink:0;">${AVATARS[a.avatarKey] || AVATARS.biotech}</div>
+        <div>
+          <h3 style="font-size:15px;margin:0 0 2px 0;">${a.name}</h3>
+          <span style="font-size:11px;font-weight:600;color:#047857;display:block;">${a.institution}</span>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#475569;margin:0 0 10px 0;">${a.bio}</p>
+      <div style="font-size:11px;color:#334155;border-top:1px solid #F1F5F9;padding-top:8px;">
+        <strong>Especialidad:</strong> ${a.specialty}
+      </div>
+    `;
+
+    const indexItems = [
+      { id: 'lobby', label: '1. Ingreso o Lobby', icon: 'fa-door-open', color: '#D97706' },
+      { id: 'biotecnologias', label: '2. Biotecnologías', icon: 'fa-dna', color: '#059669' },
+      { id: 'tecnofisica', label: '3. Investigación Tecnofísica', icon: 'fa-atom', color: '#4F46E5' },
+      { id: 'tecnoquimica', label: '4. Tecnoquímica', icon: 'fa-flask-vial', color: '#D97706' }
+    ];
+
+    root.querySelector('#mvc-room-index').innerHTML = indexItems.map(item => {
+      const active = state.room === item.id;
+      const done = state.visited.has(item.id);
+      return `
+        <button type="button" data-mvc-nav="${item.id}" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:10px;border:1px solid ${active ? '#C7D2FE' : 'transparent'};background:${active ? '#EEF2FF' : '#F8FAFC'};color:#0F172A;font-size:12px;font-weight:600;cursor:pointer;">
+          <span><i class="fa-solid ${item.icon}" style="color:${item.color};margin-right:6px;"></i>${item.label}</span>
+          <i class="fa-solid ${done ? 'fa-circle-check' : 'fa-circle'}" style="color:${done ? '#059669' : '#CBD5E1'};"></i>
+        </button>
+      `;
+    }).join('');
+
+    const counter = root.querySelector('#mvc-prod-counter');
+    if (counter) counter.textContent = `${state.products.length} productos`;
+  }
+
+  function navigateTo(roomId) {
+    stopSpeech();
+    state.room = roomId;
+    state.visited.add(roomId);
+
+    const count = state.visited.size;
+    const lbl = root.querySelector('#mvc-progress-label');
+    const bar = root.querySelector('#mvc-progress-bar');
+    if (lbl) lbl.textContent = `Salas exploradas: ${count}/4`;
+    if (bar) bar.style.width = `${(count / 4) * 100}%`;
+
+    root.querySelectorAll('.mvc-tab-btn').forEach(btn => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-mvc-nav') === roomId);
+    });
+
+    renderSidebar();
+    const main = root.querySelector('#mvc-room-main');
+    main.innerHTML = roomId === 'lobby' ? renderLobby() : renderRoom(roomId);
+
+    if (roomId === 'tecnofisica') {
+      updatePrism(state.angle);
+      const slider = root.querySelector('#mvc-angle-slider');
+      if (slider) {
+        slider.addEventListener('input', e => updatePrism(e.target.value));
+      }
+    }
+  }
+
+  function openExhibitModal(roomId, exhibitId) {
+    const room = ROOMS[roomId];
+    if (!room || !room.exhibits) return;
+    const ex = room.exhibits.find(x => x.id === exhibitId);
+    if (!ex) return;
+
+    stopSpeech();
+    state.currentExhibit = ex;
+    root.querySelector('#mvc-mod-room').textContent = ex.roomName;
+    root.querySelector('#mvc-mod-code').textContent = ex.code;
+    root.querySelector('#mvc-mod-svg').innerHTML = ex.svg;
+    root.querySelector('#mvc-mod-title').textContent = ex.title;
+    root.querySelector('#mvc-mod-sub').textContent = ex.subtitle;
+    root.querySelector('#mvc-mod-desc').textContent = ex.summary;
+    root.querySelector('#mvc-mod-fact').textContent = ex.fact;
+    root.querySelector('#mvc-mod-apa').textContent = ex.apa;
+    root.querySelector('#mvc-exhibit-modal').classList.add('is-open');
+  }
+
+  function closeAllModals() {
+    stopSpeech();
+    root.querySelectorAll('.mvc-modal-backdrop').forEach(m => m.classList.remove('is-open'));
+  }
+
+  // Delegación de eventos dentro del contenedor del museo
+  root.addEventListener('click', e => {
+    const navTarget = e.target.closest('[data-mvc-nav]');
+    if (navTarget) {
+      navigateTo(navTarget.getAttribute('data-mvc-nav'));
+      return;
+    }
+
+    const speakRoomTarget = e.target.closest('[data-mvc-speak-room]');
+    if (speakRoomTarget) {
+      const rId = speakRoomTarget.getAttribute('data-mvc-speak-room');
+      if (state.speaking) { stopSpeech(); return; }
+      if (ROOMS[rId]) speakText(ROOMS[rId].audio);
+      return;
+    }
+
+    const speakTextTarget = e.target.closest('[data-mvc-speak-text]');
+    if (speakTextTarget) {
+      speakText(speakTextTarget.getAttribute('data-mvc-speak-text'));
+      return;
+    }
+
+    const exTarget = e.target.closest('[data-mvc-open-exhibit]');
+    if (exTarget) {
+      const [rId, eId] = exTarget.getAttribute('data-mvc-open-exhibit').split('|');
+      openExhibitModal(rId, eId);
+      return;
+    }
+  });
+
+  root.querySelector('#mvc-audio-btn').addEventListener('click', () => {
+    if (state.speaking) {
+      stopSpeech();
+      showToast('Audio-guía detenida.');
+      return;
+    }
+    const r = ROOMS[state.room];
+    if (r) {
+      speakText(r.audio);
+      showToast(`Reproduciendo: ${r.title}`);
+    }
+  });
+
+  root.querySelector('#mvc-mod-speak').addEventListener('click', () => {
+    if (!state.currentExhibit) return;
+    if (state.speaking) { stopSpeech(); return; }
+    const ex = state.currentExhibit;
+    speakText(`${ex.title}. ${ex.summary}. Dato destacado: ${ex.fact}`);
+  });
+
+  root.querySelector('#mvc-close-exhibit').addEventListener('click', closeAllModals);
+
+  navigateTo('lobby');
+})();
+</script>
